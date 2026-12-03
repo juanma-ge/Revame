@@ -50,8 +50,8 @@ public class Lista {
     @ManyToMany
     @JoinTable(
         name = "videojuego_lista",
-        joinColumns = @JoinColumn(name = "lista_id"),
-        inverseJoinColumns = @JoinColumn(name = "videojuego_id"),
+        joinColumns = @JoinColumn(name = "listaId"),
+        inverseJoinColumns = @JoinColumn(name = "videojuegoId"),
         uniqueConstraints = @UniqueConstraint(
             columnNames = {"lista_id", "videojuego_id"}
         )
