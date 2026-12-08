@@ -8,8 +8,8 @@ import com.example.revame.entity.Lista;
 
 public interface ListaRepository extends JpaRepository<Lista, Long>{
     
-    List<Lista> findByUsuarioid(long usuarioId);
+    List<Lista> findByUsuarioId(long usuarioId);
     List<Lista> findByNombreContainingIgnoreCase(String nombre);
-    List<Lista> findByVideojuegosid(long videojuegoId);
+    List<Lista> findByVideojuegosId(long videojuegoId);
 
 }

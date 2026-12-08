@@ -43,7 +43,7 @@ public class Resenia {
     private String texto;
 
     @Column(nullable = false, updatable = false)
-    private LocalDateTime fechaCreacion;
+    private LocalDateTime fechaCreacion = LocalDateTime.now();
 
     @NotNull
     @ManyToOne

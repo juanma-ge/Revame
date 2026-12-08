@@ -25,15 +25,15 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
-@Entity 
-@Table(name = "usuarios") 
-@Getter 
-@Setter 
-@NoArgsConstructor 
+@Entity
+@Table(name = "usuarios")
+@Getter
+@Setter
+@NoArgsConstructor
 @AllArgsConstructor
 public class Usuario {
-    
-    @Id 
+
+    @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
@@ -42,15 +42,20 @@ public class Usuario {
     @Column(nullable = false, unique = true)
     private String email;
 
-    @NotBlank 
+    @NotBlank
     @Column(nullable = false)
     private String password;
 
+    @NotBlank
+    @Size(min = 3, max = 30)
+    @Column(nullable = false, unique = true, length = 30)
+    private String nombre;
+    
     @Size(max = 250)
     @Column(length = 250)
     private String biografia;
 
-    @NotNull 
+    @NotNull
     @Enumerated(EnumType.STRING)
     @Column(nullable = false)
     private Rol rol = Rol.USER;
