@@ -1,4 +1,4 @@
-package com.example.revame.dto;
+package com.example.revame.dto.Usuario;
 
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Size;

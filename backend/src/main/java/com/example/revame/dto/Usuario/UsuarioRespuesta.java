@@ -1,4 +1,4 @@
-package com.example.revame.dto;
+package com.example.revame.dto.Usuario;
 
 import java.time.LocalDateTime;
 

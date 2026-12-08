@@ -3,8 +3,8 @@ package com.example.revame.controller;
 import java.util.List;
 
 import com.example.revame.service.UsuarioServicio;
-import com.example.revame.dto.UsuarioRespuesta;
-import com.example.revame.dto.UsuarioActualizacion;
+import com.example.revame.dto.Usuario.UsuarioActualizacion;
+import com.example.revame.dto.Usuario.UsuarioRespuesta;
 
 import jakarta.validation.Valid;
 

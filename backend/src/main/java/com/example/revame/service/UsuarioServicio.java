@@ -5,8 +5,8 @@ import java.util.List;
 import com.example.revame.entity.Usuario;
 import com.example.revame.enums.Rol;
 import com.example.revame.repository.UsuarioRepository;
-import com.example.revame.dto.UsuarioRespuesta;
-import com.example.revame.dto.UsuarioActualizacion;
+import com.example.revame.dto.Usuario.UsuarioActualizacion;
+import com.example.revame.dto.Usuario.UsuarioRespuesta;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
