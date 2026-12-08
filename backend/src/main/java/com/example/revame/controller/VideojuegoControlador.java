@@ -3,6 +3,7 @@ package com.example.revame.controller;
 import java.util.List;
 
 import com.example.revame.service.VideojuegoService;
+import com.example.revame.dto.PaginaRespuesta;
 import com.example.revame.dto.Videojuego.VideojuegoPeticion;
 import com.example.revame.dto.Videojuego.VideojuegoRespuesta;
 
@@ -37,8 +38,7 @@ public class VideojuegoControlador {
     public ResponseEntity<List<VideojuegoRespuesta>> listarVideojuegos() {
 
         return ResponseEntity.ok(
-            videojuegoServicio.listarVideojuegos()
-        );
+                videojuegoServicio.listarVideojuegos());
     }
 
     @GetMapping("/{id}")
@@ -46,8 +46,7 @@ public class VideojuegoControlador {
             @PathVariable Long id) {
 
         return ResponseEntity.ok(
-            videojuegoServicio.consultarVideojuego(id)
-        );
+                videojuegoServicio.consultarVideojuego(id));
     }
 
     @PutMapping("/{id}")
@@ -56,8 +55,7 @@ public class VideojuegoControlador {
             @Valid @RequestBody VideojuegoPeticion peticion) {
 
         return ResponseEntity.ok(
-            videojuegoServicio.actualizarVideojuego(id, peticion)
-        );
+                videojuegoServicio.actualizarVideojuego(id, peticion));
     }
 
     @DeleteMapping("/{id}")
@@ -67,5 +65,20 @@ public class VideojuegoControlador {
         videojuegoServicio.eliminarVideojuego(id);
 
         return ResponseEntity.noContent().build();
+    }
+
+    @GetMapping("/paginados")
+    public ResponseEntity<PaginaRespuesta<VideojuegoRespuesta>> listarPaginados(
+
+            @RequestParam(defaultValue = "0") int pagina,
+            @RequestParam(defaultValue = "10") int tamanio,
+            @RequestParam(defaultValue = "titulo") String ordenarPor,
+            @RequestParam(defaultValue = "asc") String direccion
+
+    ) {
+
+        return ResponseEntity.ok(
+                videojuegoServicio.listarPaginados(
+                        pagina, tamanio, ordenarPor, direccion));
     }
 }

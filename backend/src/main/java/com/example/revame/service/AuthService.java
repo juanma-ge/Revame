@@ -2,6 +2,7 @@ package com.example.revame.service;
 
 import com.example.revame.entity.Usuario;
 import com.example.revame.enums.Rol;
+import com.example.revame.exception.ConflictoException;
 import com.example.revame.repository.UsuarioRepository;
 import com.example.revame.dto.auth.RegisterRequest;
 import com.example.revame.dto.auth.LoginRequest;
@@ -41,17 +42,15 @@ public class AuthService {
         comprobarLongitudPassword(peticion.getPassword());
 
         if (usuarioRepository.existsByEmail(peticion.getEmail())) {
-            throw new ResponseStatusException(
-                HttpStatus.CONFLICT,
-                "El email ya esta registrado"
-            );
+
+            throw new ConflictoException(
+                    "El email ya esta registrado");
         }
 
         if (usuarioRepository.existsByNombre(peticion.getNombre())) {
             throw new ResponseStatusException(
-                HttpStatus.CONFLICT,
-                "El nombre de usuario ya esta registrado"
-            );
+                    HttpStatus.CONFLICT,
+                    "El nombre de usuario ya esta registrado");
         }
 
         Usuario usuario = new Usuario();
@@ -60,8 +59,7 @@ public class AuthService {
         usuario.setEmail(peticion.getEmail());
 
         usuario.setPassword(
-            passwordEncoder.encode(peticion.getPassword())
-        );
+                passwordEncoder.encode(peticion.getPassword()));
 
         usuario.setRol(Rol.USER);
 
@@ -80,18 +78,15 @@ public class AuthService {
         try {
 
             authenticationManager.authenticate(
-                new UsernamePasswordAuthenticationToken(
-                    peticion.getEmail(),
-                    peticion.getPassword()
-                )
-            );
+                    new UsernamePasswordAuthenticationToken(
+                            peticion.getEmail(),
+                            peticion.getPassword()));
 
         } catch (AuthenticationException e) {
 
             throw new ResponseStatusException(
-                HttpStatus.UNAUTHORIZED,
-                "Credenciales incorrectas"
-            );
+                    HttpStatus.UNAUTHORIZED,
+                    "Credenciales incorrectas");
         }
 
         String token = jwtServicio.generarToken(peticion.getEmail());
@@ -104,9 +99,8 @@ public class AuthService {
 
         if (password.getBytes(StandardCharsets.UTF_8).length > 72) {
             throw new ResponseStatusException(
-                HttpStatus.BAD_REQUEST,
-                "La password no puede superar los 72 bytes"
-            );
+                    HttpStatus.BAD_REQUEST,
+                    "La password no puede superar los 72 bytes");
         }
     }
 }

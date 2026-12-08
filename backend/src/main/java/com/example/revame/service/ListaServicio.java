@@ -6,7 +6,7 @@ import com.example.revame.entity.Lista;
 import com.example.revame.entity.Usuario;
 import com.example.revame.entity.Videojuego;
 import com.example.revame.enums.Rol;
-
+import com.example.revame.exception.PermisoDenegadoException;
 import com.example.revame.repository.ListaRepository;
 import com.example.revame.repository.UsuarioRepository;
 import com.example.revame.repository.VideojuegoRepository;
@@ -50,8 +50,7 @@ public class ListaServicio {
         lista.setUsuario(usuario);
 
         return convertirRespuesta(
-            listaRepository.save(lista)
-        );
+                listaRepository.save(lista));
     }
 
     public List<ListaRespuesta> listarListas() {
@@ -87,8 +86,7 @@ public class ListaServicio {
         lista.setDescripcion(peticion.descripcion());
 
         return convertirRespuesta(
-            listaRepository.save(lista)
-        );
+                listaRepository.save(lista));
     }
 
     @Transactional
@@ -112,27 +110,23 @@ public class ListaServicio {
         Videojuego videojuego = videojuegoRepository
                 .findById(videojuegoId)
                 .orElseThrow(() -> new ResponseStatusException(
-                    HttpStatus.NOT_FOUND,
-                    "Videojuego no encontrado"
-                ));
+                        HttpStatus.NOT_FOUND,
+                        "Videojuego no encontrado"));
 
         boolean existe = lista.getVideojuegos()
                 .stream()
-                .anyMatch(juego ->
-                    juego.getId().equals(videojuegoId));
+                .anyMatch(juego -> juego.getId().equals(videojuegoId));
 
         if (existe) {
             throw new ResponseStatusException(
-                HttpStatus.CONFLICT,
-                "El videojuego ya esta en la lista"
-            );
+                    HttpStatus.CONFLICT,
+                    "El videojuego ya esta en la lista");
         }
 
         lista.getVideojuegos().add(videojuego);
 
         return convertirRespuesta(
-            listaRepository.save(lista)
-        );
+                listaRepository.save(lista));
     }
 
     @Transactional
@@ -144,19 +138,16 @@ public class ListaServicio {
         comprobarPermisos(lista, email);
 
         boolean eliminado = lista.getVideojuegos()
-                .removeIf(juego ->
-                    juego.getId().equals(videojuegoId));
+                .removeIf(juego -> juego.getId().equals(videojuegoId));
 
         if (!eliminado) {
             throw new ResponseStatusException(
-                HttpStatus.NOT_FOUND,
-                "El videojuego no esta en la lista"
-            );
+                    HttpStatus.NOT_FOUND,
+                    "El videojuego no esta en la lista");
         }
 
         return convertirRespuesta(
-            listaRepository.save(lista)
-        );
+                listaRepository.save(lista));
     }
 
     public List<ListaRespuesta> buscarPorNombre(String nombre) {
@@ -172,18 +163,16 @@ public class ListaServicio {
 
         return listaRepository.findById(id)
                 .orElseThrow(() -> new ResponseStatusException(
-                    HttpStatus.NOT_FOUND,
-                    "Lista no encontrada"
-                ));
+                        HttpStatus.NOT_FOUND,
+                        "Lista no encontrada"));
     }
 
     private Usuario buscarUsuario(String email) {
 
         return usuarioRepository.findByEmail(email)
                 .orElseThrow(() -> new ResponseStatusException(
-                    HttpStatus.NOT_FOUND,
-                    "Usuario no encontrado"
-                ));
+                        HttpStatus.NOT_FOUND,
+                        "Usuario no encontrado"));
     }
 
     private void comprobarPermisos(Lista lista, String email) {
@@ -193,30 +182,26 @@ public class ListaServicio {
         if (!lista.getUsuario().getId().equals(usuario.getId())
                 && usuario.getRol() != Rol.ADMIN) {
 
-            throw new ResponseStatusException(
-                HttpStatus.FORBIDDEN,
-                "No tienes permisos sobre esta lista"
-            );
+            throw new PermisoDenegadoException(
+                    "No tienes permisos sobre esta lista");
         }
     }
 
     private ListaRespuesta convertirRespuesta(Lista lista) {
 
         return new ListaRespuesta(
-            lista.getId(),
-            lista.getNombre(),
-            lista.getDescripcion(),
-            lista.getFechaCreacion(),
-            lista.getUsuario().getId(),
-            lista.getUsuario().getNombre(),
+                lista.getId(),
+                lista.getNombre(),
+                lista.getDescripcion(),
+                lista.getFechaCreacion(),
+                lista.getUsuario().getId(),
+                lista.getUsuario().getNombre(),
 
-            lista.getVideojuegos()
-                .stream()
-                .map(juego -> new ListaRespuesta.VideojuegoLista(
-                    juego.getId(),
-                    juego.getTitulo()
-                ))
-                .toList()
-        );
+                lista.getVideojuegos()
+                        .stream()
+                        .map(juego -> new ListaRespuesta.VideojuegoLista(
+                                juego.getId(),
+                                juego.getTitulo()))
+                        .toList());
     }
 }
