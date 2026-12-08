@@ -2,7 +2,7 @@ package com.example.revame.controller;
 
 import java.util.List;
 
-import com.example.revame.service.VideojuegoServicio;
+import com.example.revame.service.VideojuegoService;
 import com.example.revame.dto.Videojuego.VideojuegoPeticion;
 import com.example.revame.dto.Videojuego.VideojuegoRespuesta;
 
@@ -16,10 +16,10 @@ import org.springframework.web.bind.annotation.*;
 @RequestMapping("/api/videojuegos")
 public class VideojuegoControlador {
 
-    private final VideojuegoServicio videojuegoServicio;
+    private final VideojuegoService videojuegoServicio;
 
     public VideojuegoControlador(
-            VideojuegoServicio videojuegoServicio) {
+            VideojuegoService videojuegoServicio) {
 
         this.videojuegoServicio = videojuegoServicio;
     }

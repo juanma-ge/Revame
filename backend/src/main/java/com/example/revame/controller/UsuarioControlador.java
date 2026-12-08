@@ -2,7 +2,7 @@ package com.example.revame.controller;
 
 import java.util.List;
 
-import com.example.revame.service.UsuarioServicio;
+import com.example.revame.service.UsuarioService;
 import com.example.revame.dto.Usuario.UsuarioActualizacion;
 import com.example.revame.dto.Usuario.UsuarioRespuesta;
 
@@ -16,9 +16,9 @@ import org.springframework.web.bind.annotation.*;
 @RequestMapping("/api/usuarios")
 public class UsuarioControlador {
 
-    private final UsuarioServicio usuarioServicio;
+    private final UsuarioService usuarioServicio;
 
-    public UsuarioControlador(UsuarioServicio usuarioServicio) {
+    public UsuarioControlador(UsuarioService usuarioServicio) {
         this.usuarioServicio = usuarioServicio;
     }
 

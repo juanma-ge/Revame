@@ -15,11 +15,11 @@ import org.springframework.web.server.ResponseStatusException;
 
 @Service
 @Transactional(readOnly = true)
-public class UsuarioServicio {
+public class UsuarioService {
 
     private final UsuarioRepository usuarioRepository;
 
-    public UsuarioServicio(UsuarioRepository usuarioRepository) {
+    public UsuarioService(UsuarioRepository usuarioRepository) {
         this.usuarioRepository = usuarioRepository;
     }
 

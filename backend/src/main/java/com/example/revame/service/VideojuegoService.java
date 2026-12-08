@@ -18,12 +18,12 @@ import org.springframework.web.server.ResponseStatusException;
 
 @Service
 @Transactional(readOnly = true)
-public class VideojuegoServicio {
+public class VideojuegoService {
 
     private final VideojuegoRepository videojuegoRepository;
     private final ListaRepository listaRepository;
 
-    public VideojuegoServicio(
+    public VideojuegoService(
             VideojuegoRepository videojuegoRepository,
             ListaRepository listaRepository) {
 
