@@ -48,7 +48,6 @@ public class Videojuego {
     private String genero;
 
     @NotNull
-    @Column(length = 500)
     private LocalDate fechaLanzamiento;
 
     @Size(max = 500)

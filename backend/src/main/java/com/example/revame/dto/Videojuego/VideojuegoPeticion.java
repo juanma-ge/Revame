@@ -9,7 +9,7 @@ import jakarta.validation.constraints.Size;
 public record VideojuegoPeticion(
 
     @NotBlank
-    @Size(min = 2, max = 150)
+    @Size(min = 2, max = 100)
     String titulo,
 
     @Size(max = 2000)
